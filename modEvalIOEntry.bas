@@ -3,7 +3,7 @@ Option Explicit
 
 Public Const EVAL_SHEET_NAME As String = "EvalData"
 
-' === •â•‹ï/ƒŠƒXƒN ƒtƒŒ[ƒ€–¼iŒÅ’è—pj ===
+' === è£œåŠ©å…·/ãƒªã‚¹ã‚¯ ãƒ•ãƒ¬ãƒ¼ãƒ åï¼ˆå›ºå®šç”¨ï¼‰ ===
 Private Const FRM_AIDS As String = "Frame33"
 Private Const FRM_RISK As String = "Frame34"
 Private Const IO_TRACE As Boolean = False
@@ -11,10 +11,10 @@ Private Const IO_TRACE As Boolean = False
 
 
 Public Sub LoadEvaluation_CurrentRow()
-    MsgBox "‚±‚Ì“üŒû‚Í”p~‚µ‚Ü‚µ‚½B“Ç‚İ‚İ‚Íu–¼‘O¨’¼‹ßŒó•â‚©‚ç‘I‘ğv‚É“ˆê‚µ‚Ä‚¢‚Ü‚·B", vbInformation
+    MsgBox "ã“ã®å…¥å£ã¯å»ƒæ­¢ã—ã¾ã—ãŸã€‚èª­ã¿è¾¼ã¿ã¯ã€Œåå‰â†’ç›´è¿‘å€™è£œã‹ã‚‰é¸æŠã€ã«çµ±ä¸€ã—ã¦ã„ã¾ã™ã€‚", vbInformation
 End Sub
 
-' š‚±‚±‚ğ‘Ş”ğ–¼‚É‚µ‚Ä•K‚¸•Â‚¶‚é
+' â˜…ã“ã“ã‚’é€€é¿åã«ã—ã¦å¿…ãšé–‰ã˜ã‚‹
 Private Sub LoadEvaluation_fromLastRow_OBSOLETE()
 End Sub
 
@@ -71,72 +71,70 @@ End Sub
 
 
 
-' š[OBSOLETE] ’¼ÚŒÄ‚Î‚È‚¢‚±‚ÆB•Û‘¶‚Í cmdSave_Click ¨ SaveEvaluation_Append_From Me ‚É“ˆêB
+' â˜…[OBSOLETE] ç›´æ¥å‘¼ã°ãªã„ã“ã¨ã€‚ä¿å­˜ã¯ cmdSave_Click â†’ SaveEvaluation_Append_From Me ã«çµ±ä¸€ã€‚
 Public Sub SaveEvaluation_Append()
 
     EnsureFormLoaded
     Dim ws As Worksheet: Set ws = EnsureEvalSheet(EVAL_SHEET_NAME)
     Dim r As Long: r = NextAppendRow(ws)
     SaveAllSectionsToSheet ws, r, frmEval
-    MsgBox "•Û‘¶‚µ‚Ü‚µ‚½: " & ws.name & "!" & r, vbInformation
+    MsgBox "ä¿å­˜ã—ã¾ã—ãŸ: " & ws.name & "!" & r, vbInformation
 End Sub
 
-' š[OBSOLETE] ’¼ÚŒÄ‚Î‚È‚¢B“Ç‚İ‚İ‚Í LoadEvaluation_ByName_From ‚Éˆê–{‰»B
+' â˜…[OBSOLETE] ç›´æ¥å‘¼ã°ãªã„ã€‚èª­ã¿è¾¼ã¿ã¯ LoadEvaluation_ByName_From ã«ä¸€æœ¬åŒ–ã€‚
 Private Sub LoadEvaluation_LastRow_OBSOLETE(owner As Object)
 
-    MsgBox "‚±‚Ì“üŒû‚Í”p~‚µ‚Ü‚µ‚½B“Ç‚İ‚İ‚Íw–¼‘O¨’¼‹ßŒó•â‚©‚ç‘I‘ğx‚É“ˆê‚µ‚Ä‚¢‚Ü‚·B", vbInformation
+    MsgBox "ã“ã®å…¥å£ã¯å»ƒæ­¢ã—ã¾ã—ãŸã€‚èª­ã¿è¾¼ã¿ã¯ã€åå‰â†’ç›´è¿‘å€™è£œã‹ã‚‰é¸æŠã€ã«çµ±ä¸€ã—ã¦ã„ã¾ã™ã€‚", vbInformation
 End Sub
 
 
 Private Sub SaveEvaluation_CurrentRow_OBSOLETE()
-    MsgBox "‚±‚Ì“üŒû‚Í”p~‚µ‚Ü‚µ‚½B•Û‘¶‚Íw’Ç‰Á•Û‘¶iAppendjx‚É“ˆê‚µ‚Ä‚¢‚Ü‚·B", vbInformation
+    MsgBox "ã“ã®å…¥å£ã¯å»ƒæ­¢ã—ã¾ã—ãŸã€‚ä¿å­˜ã¯ã€è¿½åŠ ä¿å­˜ï¼ˆAppendï¼‰ã€ã«çµ±ä¸€ã—ã¦ã„ã¾ã™ã€‚", vbInformation
 End Sub
 
-' š[OBSOLETE] ’¼ÚŒÄ‚Î‚È‚¢‚±‚ÆB“Ç‚İ‚İ‚Í LoadEvaluation_ByName_From Œo—R‚É“ˆêB
+' â˜…[OBSOLETE] ç›´æ¥å‘¼ã°ãªã„ã“ã¨ã€‚èª­ã¿è¾¼ã¿ã¯ LoadEvaluation_ByName_From çµŒç”±ã«çµ±ä¸€ã€‚
 Private Sub LoadEvaluation_CurrentRow_OBSOLETE()
-
-    EnsureFormLoaded
-    Dim ws As Worksheet: Set ws = EnsureEvalSheet(EVAL_SHEET_NAME)
-    Dim r As Long: r = ActiveCell.row: If r < 2 Then r = 2
-    LoadAllSectionsFromSheet ws, r, frmEval
-    MsgBox "“Ç‚İ‚İ‚Ü‚µ‚½: " & ws.name & "!" & r, vbInformation
+    ' OBSOLETE: this procedure must not be used.
+    Debug.Assert False
+    Exit Sub
 End Sub
 
-'======================== À‘ÌF‘S•”‚Ü‚Æ‚ß‚ÄŒÄ‚Ô ========================
 
-' ===== ‚·‚×‚Ä•Û‘¶ =====
+'======================== å®Ÿä½“ï¼šå…¨éƒ¨ã¾ã¨ã‚ã¦å‘¼ã¶ ========================
+
+' ===== ã™ã¹ã¦ä¿å­˜ =====
 Public Sub SaveAllSectionsToSheet(ws As Worksheet, r As Long, owner As Object)
 
 
-   ' •Û‘¶ƒnƒuFEvalData 1 s•ª‚É‚Ü‚Æ‚ß‚Ä‘‚«‚Ş
-' •Û‘¶‡‚ÌƒCƒ[ƒWF
-'   1) Šî–{î•ñiBasicj
-'   2) –ƒáƒ / ROM / p¨
-'   3) MMT / Š´Šo / ƒg[ƒ“E”½Ë
-'   4) áu’ÉiPain IOj
-'   5) ƒeƒXƒgE•]‰¿i10m / TUG / ˆ¬—Í / 5‰ñ—§‚¿ / ƒZƒ~ƒ^ƒ“ƒfƒ€j
-'   6) •â•‹ï / ƒŠƒXƒNiƒ`ƒFƒbƒNŒQj
-'   7) ADLiIO_ADLj
+   ' ä¿å­˜ãƒãƒ–ï¼šEvalData 1 è¡Œåˆ†ã«ã¾ã¨ã‚ã¦æ›¸ãè¾¼ã‚€
+' ä¿å­˜é †ã®ã‚¤ãƒ¡ãƒ¼ã‚¸ï¼š
+'   1) åŸºæœ¬æƒ…å ±ï¼ˆBasicï¼‰
+'   2) éº»ç—º / ROM / å§¿å‹¢
+'   3) MMT / æ„Ÿè¦š / ãƒˆãƒ¼ãƒ³ãƒ»åå°„
+'   4) ç–¼ç—›ï¼ˆPain IOï¼‰
+'   5) ãƒ†ã‚¹ãƒˆãƒ»è©•ä¾¡ï¼ˆ10m / TUG / æ¡åŠ› / 5å›ç«‹ã¡ / ã‚»ãƒŸã‚¿ãƒ³ãƒ‡ãƒ ï¼‰
+'   6) è£œåŠ©å…· / ãƒªã‚¹ã‚¯ï¼ˆãƒã‚§ãƒƒã‚¯ç¾¤ï¼‰
+'   7) ADLï¼ˆIO_ADLï¼‰
 
    
    
 
-    ' Šî–{î•ñi‚±‚Ìƒ‚ƒWƒ…[ƒ‹“à‚ÌÀ‘•j
+    ' åŸºæœ¬æƒ…å ±ï¼ˆã“ã®ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«å†…ã®å®Ÿè£…ï¼‰
     Call SaveBasicInfoToSheet_FromMe(ws, r, owner)
 
 
 
-    ' –ƒáƒ / ROMiŠù‚ÉOKj
+    ' éº»ç—º / ROMï¼ˆæ—¢ã«OKï¼‰
     IO_SafeRunSave "SaveParalysisToSheet", ws, r, owner
     IO_SafeRunSave "SaveROMToSheet", ws, r, owner
     IO_SafeRunSave "SavePostureToSheet", ws, r, owner
     
 
 
-    ' •K—v‚É‚È‚Á‚½‚ç‡ŸON
+    ' å¿…è¦ã«ãªã£ãŸã‚‰é †æ¬¡ON
     'IO_SafeRunSave "SaveMMTToSheet", ws, r, owner
     IO_SafeRunSave "SaveSensoryToSheet", ws, r, owner
-     'Call Mirror_SensoryIO(ws, r)    'LegacyŒİŠ·FŒ»sd—l‚Å‚Í–¢g—p‚Ì‚½‚ß’â~
+     'Call Mirror_SensoryIO(ws, r)    'Legacyäº’æ›ï¼šç¾è¡Œä»•æ§˜ã§ã¯æœªä½¿ç”¨ã®ãŸã‚åœæ­¢
     IO_SafeRunSave "modToneReflexIO.SaveToneReflexToSheet", ws, r, owner
   
 
@@ -147,13 +145,13 @@ Public Sub SaveAllSectionsToSheet(ws As Worksheet, r As Long, owner As Object)
 
 
 
-    ' --- •â•‹ï/ƒŠƒXƒN‚ÌCSV•Û‘¶ ---
+    ' --- è£œåŠ©å…·/ãƒªã‚¹ã‚¯ã®CSVä¿å­˜ ---
 Dim cA As Long, cR As Long
 
-cA = EnsureHeaderCol(ws, "•â•‹ï")
+cA = EnsureHeaderCol(ws, "è£œåŠ©å…·")
 ws.Cells(r, cA).value = SerializeChecks(owner, FRM_AIDS, True)
 
-cR = EnsureHeaderCol(ws, "ƒŠƒXƒN")
+cR = EnsureHeaderCol(ws, "ãƒªã‚¹ã‚¯")
 ws.Cells(r, cR).value = SerializeChecks(owner, FRM_RISK, False)
 
 #If APP_DEBUG Then
@@ -167,19 +165,19 @@ Call Save_ADL_AtRow(ws, r)
 
 End Sub
 
-' ===== ‚·‚×‚Ä“Ç =====
+' ===== ã™ã¹ã¦èª­è¾¼ =====
 Public Sub LoadAllSectionsFromSheet(ws As Worksheet, r As Long, owner As Object)
     Dim nm As String
     Dim rLatest As Long
 
-    ' š“¯‚¶–¼‘O‚È‚çA‚»‚Ìl‚ÌuÅVsv‚É“Ç‚İ‚İs‚ğ·‚µ‘Ö‚¦‚é
+    ' â˜…åŒã˜åå‰ãªã‚‰ã€ãã®äººã®ã€Œæœ€æ–°è¡Œã€ã«èª­ã¿è¾¼ã¿è¡Œã‚’å·®ã—æ›¿ãˆã‚‹
     nm = Trim$(owner.txtName.Text)
     If Len(nm) > 0 Then
         rLatest = FindLatestRowByName(ws, nm)
         If rLatest > 0 Then r = rLatest
     End If
 
-    'i‚±‚Ì‰º‚ÉŒ³‚©‚ç‚ ‚é LoadBasicInfoFromSheet_FromMe ˆÈ~‚ª‘±‚­j
+    'ï¼ˆã“ã®ä¸‹ã«å…ƒã‹ã‚‰ã‚ã‚‹ LoadBasicInfoFromSheet_FromMe ä»¥é™ãŒç¶šãï¼‰
 
 
 
@@ -200,18 +198,18 @@ Public Sub LoadAllSectionsFromSheet(ws As Worksheet, r As Long, owner As Object)
 
     'IO_SafeRunLoad "LoadPainFromSheet",       ws, r, owner
     
-    ' •â•‹ï
+    ' è£œåŠ©å…·
 Dim cA As Long
-cA = FindHeaderCol(ws, "•â•‹ï")
+cA = FindHeaderCol(ws, "è£œåŠ©å…·")
 If cA > 0 Then
-    DeserializeChecks owner, "Frame33", CStr(ws.Cells(r, cA).value), True   ' •â•‹ï
+    DeserializeChecks owner, "Frame33", CStr(ws.Cells(r, cA).value), True   ' è£œåŠ©å…·
 End If
 
-' ƒŠƒXƒN
+' ãƒªã‚¹ã‚¯
 Dim cR As Long
-cR = FindHeaderCol(ws, "ƒŠƒXƒN")
+cR = FindHeaderCol(ws, "ãƒªã‚¹ã‚¯")
 If cR > 0 Then
-    DeserializeChecks owner, "Frame34", CStr(ws.Cells(r, cR).value), False  ' ƒŠƒXƒN
+    DeserializeChecks owner, "Frame34", CStr(ws.Cells(r, cR).value), False  ' ãƒªã‚¹ã‚¯
 End If
     
 End Sub
@@ -219,53 +217,53 @@ End Sub
 
 
 
-' š[ENTRY] •]‰¿“Ç‚İ‚İ‚Ì³‹K“üŒûBUI‚Ì“Ç‚İ‚İ‚Í•K‚¸‚±‚±Œo—R‚É“ˆêB
+' â˜…[ENTRY] è©•ä¾¡èª­ã¿è¾¼ã¿ã®æ­£è¦å…¥å£ã€‚UIã®èª­ã¿è¾¼ã¿ã¯å¿…ãšã“ã“çµŒç”±ã«çµ±ä¸€ã€‚
 Public Sub LoadEvaluation_ByName_From(owner As Object)
     EnsureFormLoaded
     Dim ws As Worksheet: Set ws = EnsureEvalSheet(EVAL_SHEET_NAME)
     Dim nm As String: nm = Trim$(owner.txtName.Text)
     If Len(nm) = 0 Then
-        MsgBox "–¼‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B", vbExclamation
+        MsgBox "æ°åã‚’å…¥åŠ›ã—ã¦ãã ã•ã„ã€‚", vbExclamation
         Exit Sub
     End If
 
     Dim r As Long: r = FindLatestRowByName(ws, nm)
     If r = 0 Then
-        MsgBox "ŠY“–ƒf[ƒ^‚ª‚ ‚è‚Ü‚¹‚ñB", vbInformation
+        MsgBox "è©²å½“ãƒ‡ãƒ¼ã‚¿ãŒã‚ã‚Šã¾ã›ã‚“ã€‚", vbInformation
         Exit Sub
     End If
 
-    ' š‚±‚±‚É’Ç‰ÁiŒë“ÇƒK[ƒhj
+    ' â˜…ã“ã“ã«è¿½åŠ ï¼ˆèª¤èª­è¾¼ã‚¬ãƒ¼ãƒ‰ï¼‰
     Dim cName As Long
-    cName = FindColByHeaderExact(ws, "–¼")
-    If cName = 0 Then cName = FindColByHeaderExact(ws, "—˜—pÒ–¼")
-    If cName = 0 Then cName = FindColByHeaderExact(ws, "–¼‘O")
+    cName = FindColByHeaderExact(ws, "æ°å")
+    If cName = 0 Then cName = FindColByHeaderExact(ws, "åˆ©ç”¨è€…å")
+    If cName = 0 Then cName = FindColByHeaderExact(ws, "åå‰")
     If cName = 0 Then
-        MsgBox "–¼—ñ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñB", vbExclamation
+        MsgBox "æ°ååˆ—ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚", vbExclamation
         Exit Sub
     End If
     If StrComp(CStr(ws.Cells(r, cName).value), nm, vbTextCompare) <> 0 Then
-        MsgBox "‘I‘ğs‚Ì–¼‚ª“ü—Í–¼‚Æˆê’v‚µ‚Ü‚¹‚ñB“Ç‚İ‚İ‚ğ’†~‚µ‚Ü‚·B", vbExclamation
+        MsgBox "é¸æŠè¡Œã®æ°åãŒå…¥åŠ›åã¨ä¸€è‡´ã—ã¾ã›ã‚“ã€‚èª­ã¿è¾¼ã¿ã‚’ä¸­æ­¢ã—ã¾ã™ã€‚", vbExclamation
         Exit Sub
     End If
-    ' š‚±‚±‚Ü‚Å
+    ' â˜…ã“ã“ã¾ã§
 
     t "[ENTRY] Load by NAME", ws.name, "row", r
     LoadAllSectionsFromSheet ws, r, owner
 End Sub
 
 
-' ‰º‚©‚ç‘k‚Á‚Ä–¼ˆê’v‚ÌÅVs‚ğ•Ô‚·iŒ©o‚µ‚Íu–¼vu—˜—pÒ–¼vu–¼‘Ov‚ğ‡‚É’T‚·j
+' ä¸‹ã‹ã‚‰é¡ã£ã¦æ°åä¸€è‡´ã®æœ€æ–°è¡Œã‚’è¿”ã™ï¼ˆè¦‹å‡ºã—ã¯ã€Œæ°åã€ã€Œåˆ©ç”¨è€…åã€ã€Œåå‰ã€ã‚’é †ã«æ¢ã™ï¼‰
 Private Function FindLatestRowByName(ws As Worksheet, nameText As String) As Long
     Dim c As Long
-    c = FindHeaderCol(ws, "–¼")
-    If c = 0 Then c = FindHeaderCol(ws, "—˜—pÒ–¼")
-    If c = 0 Then c = FindHeaderCol(ws, "–¼‘O")
+    c = FindHeaderCol(ws, "æ°å")
+    If c = 0 Then c = FindHeaderCol(ws, "åˆ©ç”¨è€…å")
+    If c = 0 Then c = FindHeaderCol(ws, "åå‰")
     If c = 0 Then Exit Function
 
     Dim lastRow As Long: lastRow = ws.Cells(ws.rows.Count, c).End(xlUp).row
     Dim r As Long
-    For r = lastRow To 2 Step -1      ' 1s–Ú‚ÍŒ©o‚µ‘z’è
+    For r = lastRow To 2 Step -1      ' 1è¡Œç›®ã¯è¦‹å‡ºã—æƒ³å®š
         If ws.Cells(r, c).value = nameText Then
             FindLatestRowByName = r
             Exit Function
@@ -279,14 +277,14 @@ End Function
 
 
 
-'======================== •â•FƒtƒH[ƒ€^ƒV[ƒg^s ========================
+'======================== è£œåŠ©ï¼šãƒ•ã‚©ãƒ¼ãƒ ï¼ã‚·ãƒ¼ãƒˆï¼è¡Œ ========================
 
 Private Sub EnsureFormLoaded()
     On Error Resume Next
-    Dim t$: t = frmEval.caption            ' QÆ‚Å‚«‚ê‚Îƒ[ƒhÏ‚İ
+    Dim t$: t = frmEval.caption            ' å‚ç…§ã§ãã‚Œã°ãƒ­ãƒ¼ãƒ‰æ¸ˆã¿
     If Err.Number <> 0 Then Load frmEval
     On Error GoTo 0
-    If frmEval.Visible = False Then frmEval.Show vbModeless   ' ƒ‚ƒfƒ‹ƒŒƒX‚Å‘€ì‰Â
+    If frmEval.Visible = False Then frmEval.Show vbModeless   ' ãƒ¢ãƒ‡ãƒ«ãƒ¬ã‚¹ã§æ“ä½œå¯
 End Sub
 
 Private Function EnsureEvalSheet(sheetName As String) As Worksheet
@@ -296,7 +294,7 @@ Private Function EnsureEvalSheet(sheetName As String) As Worksheet
     If EnsureEvalSheet Is Nothing Then
         Set EnsureEvalSheet = ThisWorkbook.Worksheets.Add(After:=Sheets(Sheets.Count))
         On Error Resume Next
-        EnsureEvalSheet.name = sheetName   ' Šù‘¶–¼‚È‚çExcel‚ª©“®ƒŠƒl[ƒ€
+        EnsureEvalSheet.name = sheetName   ' æ—¢å­˜åãªã‚‰ExcelãŒè‡ªå‹•ãƒªãƒãƒ¼ãƒ 
         On Error GoTo 0
     End If
 End Function
@@ -324,13 +322,13 @@ Public Sub SaveEvaluation_Append_From(owner As Object)
 
 
     t "[ENTRY] Save to", ws.name, "row", r
-    ' š•ÏX“_‚Ì‚İ•Û‘¶ichkDiffOnly=ON‚È‚ç‘O‰ñ’l‚ğ–‘OƒRƒs[j
+    ' â˜…å¤‰æ›´ç‚¹ã®ã¿ä¿å­˜ï¼ˆchkDiffOnly=ONãªã‚‰å‰å›å€¤ã‚’äº‹å‰ã‚³ãƒ”ãƒ¼ï¼‰
 Dim nm As String: nm = Trim$(owner.txtName.Text)
-If Len(nm) = 0 Then MsgBox "–¼‚ğ“ü—Í‚µ‚Ä‚©‚ç•Û‘¶‚µ‚Ä‚­‚¾‚³‚¢B", vbExclamation: Exit Sub
+If Len(nm) = 0 Then MsgBox "æ°åã‚’å…¥åŠ›ã—ã¦ã‹ã‚‰ä¿å­˜ã—ã¦ãã ã•ã„ã€‚", vbExclamation: Exit Sub
 
 Dim diffOnly As Boolean
 On Error Resume Next
-diffOnly = CBool(owner.Controls("chkDiffOnly").value)  ' –³‚¯‚ê‚Î False ‚Ì‚Ü‚Ü
+diffOnly = CBool(owner.Controls("chkDiffOnly").value)  ' ç„¡ã‘ã‚Œã° False ã®ã¾ã¾
 On Error GoTo 0
 
 If False Then ' diffOnly And Len(nm) > 0 Then
@@ -343,9 +341,9 @@ If False Then ' diffOnly And Len(nm) > 0 Then
     End If
 End If
 
-   ' š–¼ƒZƒ‹‚ğ•K‚¸Œ»İ“ü—Í‚Åã‘‚«i‘O‰ñƒRƒs[‚Ìæ‚èˆá‚¢–h~j
+   ' â˜…æ°åã‚»ãƒ«ã‚’å¿…ãšç¾åœ¨å…¥åŠ›ã§ä¸Šæ›¸ãï¼ˆå‰å›ã‚³ãƒ”ãƒ¼ã®å–ã‚Šé•ã„é˜²æ­¢ï¼‰
 Dim cName As Long
-cName = FindColByHeaderExact(ws, "–¼"): If cName = 0 Then cName = FindColByHeaderExact(ws, "—˜—pÒ–¼"): If cName = 0 Then cName = FindColByHeaderExact(ws, "–¼‘O")
+cName = FindColByHeaderExact(ws, "æ°å"): If cName = 0 Then cName = FindColByHeaderExact(ws, "åˆ©ç”¨è€…å"): If cName = 0 Then cName = FindColByHeaderExact(ws, "åå‰")
 If cName > 0 Then ws.Cells(r, cName).value = nm
 
  ws.Cells(r, 1).value = r
@@ -355,15 +353,15 @@ If cName > 0 Then ws.Cells(r, cName).value = nm
 End Sub
 
 Private Sub LoadEvaluation_LastRow_From_OBSOLETE(owner As Object)
-    MsgBox "‚±‚Ì“üŒû‚Í”p~‚µ‚Ü‚µ‚½B“Ç‚İ‚İ‚Íw–¼‘O¨’¼‹ßŒó•â‚©‚ç‘I‘ğx‚É“ˆê‚µ‚Ä‚¢‚Ü‚·B", vbInformation
+    MsgBox "ã“ã®å…¥å£ã¯å»ƒæ­¢ã—ã¾ã—ãŸã€‚èª­ã¿è¾¼ã¿ã¯ã€åå‰â†’ç›´è¿‘å€™è£œã‹ã‚‰é¸æŠã€ã«çµ±ä¸€ã—ã¦ã„ã¾ã™ã€‚", vbInformation
 End Sub
 
 
 
 
-' ====== Šî–{î•ñ‚Ì•Û‘¶/“Çi‚±‚Ìƒ‚ƒWƒ…[ƒ‹“àj ======
+' ====== åŸºæœ¬æƒ…å ±ã®ä¿å­˜/èª­è¾¼ï¼ˆã“ã®ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«å†…ï¼‰ ======
 
-' Œ©o‚µ‚Ì—ñ‚ğæ“¾i–³‚¯‚ê‚ÎV‹Kì¬j
+' è¦‹å‡ºã—ã®åˆ—ã‚’å–å¾—ï¼ˆç„¡ã‘ã‚Œã°æ–°è¦ä½œæˆï¼‰
 Private Function EnsureHeaderCol(ws As Worksheet, header As String) As Long
     Dim f As Range
     Set f = ws.rows(1).Find(What:=header, LookAt:=xlWhole)
@@ -376,14 +374,14 @@ Private Function EnsureHeaderCol(ws As Worksheet, header As String) As Long
     End If
 End Function
 
-' Œ©o‚µ‚Ì—ñ‚ğ’T‚·i–³‚¯‚ê‚Î 0j
+' è¦‹å‡ºã—ã®åˆ—ã‚’æ¢ã™ï¼ˆç„¡ã‘ã‚Œã° 0ï¼‰
 Private Function FindHeaderCol(ws As Worksheet, header As String) As Long
     Dim f As Range
     Set f = ws.rows(1).Find(What:=header, LookAt:=xlWhole)
     If f Is Nothing Then FindHeaderCol = 0 Else FindHeaderCol = f.Column
 End Function
 
-' ”Ä—pFƒeƒLƒXƒg’l‚ğæ“¾iTextBox/ComboBox/Label‚È‚Ç‚É‘Î‰j
+' æ±ç”¨ï¼šãƒ†ã‚­ã‚¹ãƒˆå€¤ã‚’å–å¾—ï¼ˆTextBox/ComboBox/Labelãªã©ã«å¯¾å¿œï¼‰
 Private Function GetCtlTextGeneric(owner As Object, ctlName As String) As String
     Dim c As Object
     Set c = FindCtlDeep(owner, ctlName)
@@ -393,7 +391,7 @@ Private Function GetCtlTextGeneric(owner As Object, ctlName As String) As String
     GetCtlTextGeneric = CStr(c.value)
 End Function
 
-' ”Ä—pFƒRƒ“ƒ{‚ğˆÀ‘S‚ÉƒZƒbƒgiƒŠƒXƒg‚É‚ ‚é‚¾‚¯‘I‘ğj
+' æ±ç”¨ï¼šã‚³ãƒ³ãƒœã‚’å®‰å…¨ã«ã‚»ãƒƒãƒˆï¼ˆãƒªã‚¹ãƒˆã«ã‚ã‚‹æ™‚ã ã‘é¸æŠï¼‰
 Private Sub SetComboSafe_Basic(owner As Object, ctlName As String, ByVal v As Variant)
     Dim cb As MSForms.ComboBox
     Dim s As String, i As Long, hit As Long
@@ -406,32 +404,32 @@ Private Sub SetComboSafe_Basic(owner As Object, ctlName As String, ByVal v As Va
     Next
     If hit >= 0 Then cb.ListIndex = hit Else cb.ListIndex = -1
 End Sub
-' --- •Û‘¶ ---
+' --- ä¿å­˜ ---
 Public Sub SaveBasicInfoToSheet_FromMe(ws As Worksheet, r As Long, owner As Object)
     
     Debug.Print "[Basic] Enter_SaveBasicInfo | ws=" & ws.name & " | r=" & r
 
     
-    '--- ’Pˆê’l‚Ìƒ}ƒbƒsƒ“ƒOiÅŒã‚Ì—v‘f‚É _ ‚ğ•t‚¯‚È‚¢j ---
+    '--- å˜ä¸€å€¤ã®ãƒãƒƒãƒ”ãƒ³ã‚°ï¼ˆæœ€å¾Œã®è¦ç´ ã« _ ã‚’ä»˜ã‘ãªã„ï¼‰ ---
     Dim map As Variant
 map = Array( _
-    Array("•]‰¿“ú", "txtEDate"), _
-    Array("”N—î", "txtAge"), _
-    Array("«•Ê", "cboSex"), _
-    Array("–¼", "txtName"), _
-    Array("•]‰¿Ò", "txtEvaluator"), _
-    Array("”­Ç“ú", "txtOnset"), _
-    Array("Š³ÒNeeds", "txtNeedsPt"), _
-    Array("‰Æ‘°Needs", "txtNeedsFam"), _
-    Array("¶Šˆó‹µ", "txtLiving"), _
-    Array("åf’f", "txtDx"), _
-    Array("—v‰îŒì“x", "cboCare"), _
-    Array("áŠQ‚—îÒ‚Ì“úí¶Šˆ©—§“x", "cboElder"), _
-    Array("”F’mÇ‚—îÒ‚Ì“úí¶Šˆ©—§“x", "cboDementia") _
+    Array("è©•ä¾¡æ—¥", "txtEDate"), _
+    Array("å¹´é½¢", "txtAge"), _
+    Array("æ€§åˆ¥", "cboSex"), _
+    Array("æ°å", "txtName"), _
+    Array("è©•ä¾¡è€…", "txtEvaluator"), _
+    Array("ç™ºç—‡æ—¥", "txtOnset"), _
+    Array("æ‚£è€…Needs", "txtNeedsPt"), _
+    Array("å®¶æ—Needs", "txtNeedsFam"), _
+    Array("ç”Ÿæ´»çŠ¶æ³", "txtLiving"), _
+    Array("ä¸»è¨ºæ–­", "txtDx"), _
+    Array("è¦ä»‹è­·åº¦", "cboCare"), _
+    Array("éšœå®³é«˜é½¢è€…ã®æ—¥å¸¸ç”Ÿæ´»è‡ªç«‹åº¦", "cboElder"), _
+    Array("èªçŸ¥ç—‡é«˜é½¢è€…ã®æ—¥å¸¸ç”Ÿæ´»è‡ªç«‹åº¦", "cboDementia") _
     )
 
 
-    '--- Šù‘¶‚Ìƒ‹[ƒvF’Pˆê’l‚ğ‘‚«‚İ ---
+    '--- æ—¢å­˜ã®ãƒ«ãƒ¼ãƒ—ï¼šå˜ä¸€å€¤ã‚’æ›¸ãè¾¼ã¿ ---
     Dim i As Long, head As String, ctl As String, c As Long, v As String
     For i = LBound(map) To UBound(map)
         head = CStr(map(i)(0)):  ctl = CStr(map(i)(1))
@@ -443,20 +441,20 @@ map = Array( _
         End If
     Next i
 
-    '--- ‚±‚±‚©‚ç’Ç‹LFƒ`ƒFƒbƒNŒQ‚ÌCSV•Û‘¶i•â•‹ï^ƒŠƒXƒNj¦ƒ‹[ƒv‚ÌgŒã‚ëh ---
+    '--- ã“ã“ã‹ã‚‰è¿½è¨˜ï¼šãƒã‚§ãƒƒã‚¯ç¾¤ã®CSVä¿å­˜ï¼ˆè£œåŠ©å…·ï¼ãƒªã‚¹ã‚¯ï¼‰â€»ãƒ«ãƒ¼ãƒ—ã®â€œå¾Œã‚â€ ---
     Dim s As String
-    c = EnsureHeader(ws, "•â•‹ï")
+    c = EnsureHeader(ws, "è£œåŠ©å…·")
 s = SerializeChecks(owner, "Frame33", True)
-Debug.Print "[BASIC][SAVE] •â•‹ï ->", s, " @col=", c
+Debug.Print "[BASIC][SAVE] è£œåŠ©å…· ->", s, " @col=", c
 ws.Cells(r, c).value = s
 
-   c = EnsureHeader(ws, "ƒŠƒXƒN")
+   c = EnsureHeader(ws, "ãƒªã‚¹ã‚¯")
 s = SerializeChecks(owner, "Frame34", False)
-Debug.Print "[BASIC][SAVE] ƒŠƒXƒN ->", s, " @col=", c
+Debug.Print "[BASIC][SAVE] ãƒªã‚¹ã‚¯ ->", s, " @col=", c
 ws.Cells(r, c).value = s
 
 
-    '--- ‚±‚±‚©‚ç’Ç‹LFID ©“®Ì”Ôi‹ó‚Ì‚Æ‚«‚Ì‚İ•t—^j ---
+    '--- ã“ã“ã‹ã‚‰è¿½è¨˜ï¼šID è‡ªå‹•æ¡ç•ªï¼ˆç©ºã®ã¨ãã®ã¿ä»˜ä¸ï¼‰ ---
     Dim cID As Long: cID = EnsureHeader(ws, "ID")
 
     If LenB(ws.Cells(r, cID).value) = 0 Then
@@ -474,27 +472,27 @@ End Sub
 
 
 
-' --- “Ç ---
+' --- èª­è¾¼ ---
 Public Sub LoadBasicInfoFromSheet_FromMe(ws As Worksheet, r As Long, owner As Object)
-    '--- ’Pˆê’l‚Ìƒ}ƒbƒsƒ“ƒO ---
+    '--- å˜ä¸€å€¤ã®ãƒãƒƒãƒ”ãƒ³ã‚° ---
     Dim map As Variant
     map = Array( _
-        Array("•]‰¿“ú", "txtEDate"), _
-        Array("”N—î", "txtAge"), _
-        Array("«•Ê", "cboSex"), _
-        Array("–¼", "txtName"), _
-        Array("•]‰¿Ò", "txtEvaluator"), _
-        Array("”­Ç“ú", "txtOnset"), _
-        Array("Š³ÒNeeds", "txtNeedsPt"), _
-        Array("‰Æ‘°Needs", "txtNeedsFam"), _
-        Array("¶Šˆó‹µ", "txtLiving"), _
-        Array("åf’f", "txtDx"), _
-        Array("—v‰îŒì“x", "cboCare"), _
-        Array("áŠQ‚—îÒ‚Ì“úí¶Šˆ©—§“x", "cboElder"), _
-        Array("”F’mÇ‚—îÒ‚Ì“úí¶Šˆ©—§“x", "cboDementia") _
+        Array("è©•ä¾¡æ—¥", "txtEDate"), _
+        Array("å¹´é½¢", "txtAge"), _
+        Array("æ€§åˆ¥", "cboSex"), _
+        Array("æ°å", "txtName"), _
+        Array("è©•ä¾¡è€…", "txtEvaluator"), _
+        Array("ç™ºç—‡æ—¥", "txtOnset"), _
+        Array("æ‚£è€…Needs", "txtNeedsPt"), _
+        Array("å®¶æ—Needs", "txtNeedsFam"), _
+        Array("ç”Ÿæ´»çŠ¶æ³", "txtLiving"), _
+        Array("ä¸»è¨ºæ–­", "txtDx"), _
+        Array("è¦ä»‹è­·åº¦", "cboCare"), _
+        Array("éšœå®³é«˜é½¢è€…ã®æ—¥å¸¸ç”Ÿæ´»è‡ªç«‹åº¦", "cboElder"), _
+        Array("èªçŸ¥ç—‡é«˜é½¢è€…ã®æ—¥å¸¸ç”Ÿæ´»è‡ªç«‹åº¦", "cboDementia") _
     )
 
-    '--- ’Pˆê’l‚ğƒtƒH[ƒ€‚Ö“Ç ---
+    '--- å˜ä¸€å€¤ã‚’ãƒ•ã‚©ãƒ¼ãƒ ã¸èª­è¾¼ ---
     Dim i As Long, head As String, ctl As String, c As Long, v As Variant
     For i = LBound(map) To UBound(map)
         head = CStr(map(i)(0))
@@ -513,18 +511,18 @@ Public Sub LoadBasicInfoFromSheet_FromMe(ws As Worksheet, r As Long, owner As Ob
         End If
     Next i
 
-    '--- ƒ`ƒFƒbƒNŒQ‚Ì•œŒ³i•â•‹ï^ƒŠƒXƒNj ---
+    '--- ãƒã‚§ãƒƒã‚¯ç¾¤ã®å¾©å…ƒï¼ˆè£œåŠ©å…·ï¼ãƒªã‚¹ã‚¯ï¼‰ ---
     Dim csv As String
 
-    ' •â•‹ï
-c = FindHeaderCol(ws, "•â•‹ï")
+    ' è£œåŠ©å…·
+c = FindHeaderCol(ws, "è£œåŠ©å…·")
 If c > 0 Then
     csv = CStr(ws.Cells(r, c).value)
     DeserializeChecks owner, "Frame33", csv, True
 End If
 
-' ƒŠƒXƒN
-c = FindHeaderCol(ws, "ƒŠƒXƒN")
+' ãƒªã‚¹ã‚¯
+c = FindHeaderCol(ws, "ãƒªã‚¹ã‚¯")
 If c > 0 Then
     csv = CStr(ws.Cells(r, c).value)
     DeserializeChecks owner, "Frame34", csv, False
@@ -542,17 +540,17 @@ Call MMT.LoadMMTFromSheet(ws, r, owner)
 End Sub
 
 
-' EvalDataƒV[ƒgæ“¾
+' EvalDataã‚·ãƒ¼ãƒˆå–å¾—
 Public Function GetEvalDataSheet() As Worksheet
     Dim ws As Worksheet
     On Error Resume Next
     Set ws = ThisWorkbook.Worksheets("EvalData")
     On Error GoTo 0
-    If ws Is Nothing Then Err.Raise 5, , "EvalData ƒV[ƒg‚ª‚ ‚è‚Ü‚¹‚ñB"
+    If ws Is Nothing Then Err.Raise 5, , "EvalData ã‚·ãƒ¼ãƒˆãŒã‚ã‚Šã¾ã›ã‚“ã€‚"
     Set GetEvalDataSheet = ws
 End Function
 
-' Œ©o‚µ‚©‚ç—ñ”Ô†iŠ®‘Sˆê’vj
+' è¦‹å‡ºã—ã‹ã‚‰åˆ—ç•ªå·ï¼ˆå®Œå…¨ä¸€è‡´ï¼‰
 Public Function FindColByHeaderExact(ByVal ws As Worksheet, ByVal headerName As String) As Long
     Dim lastCol As Long: lastCol = ws.Cells(1, ws.Columns.Count).End(xlToLeft).Column
     Dim c As Long
@@ -564,15 +562,15 @@ Public Function FindColByHeaderExact(ByVal ws As Worksheet, ByVal headerName As 
     Next c
 End Function
 
-' IDs‚ğŒŸõi–³‚¯‚ê‚Î––”ö‚Éì¬‚µ‚ÄID‚ğ“ü‚ê‚éj
+' IDè¡Œã‚’æ¤œç´¢ï¼ˆç„¡ã‘ã‚Œã°æœ«å°¾ã«ä½œæˆã—ã¦IDã‚’å…¥ã‚Œã‚‹ï¼‰
 Public Function GetOrCreateRowByID(ByVal ws As Worksheet, ByVal idVal As String) As Long
     Dim idCol As Long: idCol = FindColByHeaderExact(ws, "Basic.ID")
     If idCol = 0 Then
-        ' ‹Œ—ˆ‚Ì–½–¼‚È‚ç‚±‚±‚Åì‚é
+        ' æ—§æ¥ã®å‘½åãªã‚‰ã“ã“ã§ä½œã‚‹
         idCol = ws.Cells(1, ws.Columns.Count).End(xlToLeft).Column + 1
         ws.Cells(1, idCol).value = "Basic.ID"
     End If
-    If Len(idVal) = 0 Then Err.Raise 5, , "ID‚ª‹ó‚Å‚·B"
+    If Len(idVal) = 0 Then Err.Raise 5, , "IDãŒç©ºã§ã™ã€‚"
 
     Dim lastRow As Long: lastRow = ws.Cells(ws.rows.Count, idCol).End(xlUp).row
     Dim r As Long
@@ -582,7 +580,7 @@ Public Function GetOrCreateRowByID(ByVal ws As Worksheet, ByVal idVal As String)
             Exit Function
         End If
     Next r
-    ' –³‚¯‚ê‚ÎV‹Ks
+    ' ç„¡ã‘ã‚Œã°æ–°è¦è¡Œ
     r = lastRow + 1
     ws.Cells(r, idCol).value = idVal
     GetOrCreateRowByID = r
@@ -592,7 +590,7 @@ End Function
 
 
 
-' ƒ‰ƒxƒ‹uIDv‚Ì‰E‚É‚ ‚é TextBox ‚©‚ç’l‚ğæ“¾iƒRƒ“ƒgƒ[ƒ‹–¼‚ÉˆË‘¶‚µ‚È‚¢j
+' ãƒ©ãƒ™ãƒ«ã€ŒIDã€ã®å³ã«ã‚ã‚‹ TextBox ã‹ã‚‰å€¤ã‚’å–å¾—ï¼ˆã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«åã«ä¾å­˜ã—ãªã„ï¼‰
 Public Function GetID_FromBasicInfo(ByVal owner As Object) As String
     Dim frm As MSForms.Frame
     Set frm = GetBasicInfoFrame(owner)
@@ -600,20 +598,20 @@ Public Function GetID_FromBasicInfo(ByVal owner As Object) As String
     GetID_FromBasicInfo = GetTextByLabelInFrame(frm, "ID")
 End Function
 
-'================ Basicî•ñ‚Ì‹¤’Êƒwƒ‹ƒp ==================
+'================ Basicæƒ…å ±ã®å…±é€šãƒ˜ãƒ«ãƒ‘ ==================
 
 Public Function GetBasicInfoFrame(ByVal owner As Object) As Object
     Dim f As MSForms.Frame
-    Set f = FindFrameByCaptionDeep_(owner, "Šî–{î•ñ")
+    Set f = FindFrameByCaptionDeep_(owner, "åŸºæœ¬æƒ…å ±")
     If Not f Is Nothing Then
         Set GetBasicInfoFrame = f
     Else
-        Set GetBasicInfoFrame = owner   ' ƒtƒH[ƒ‹ƒoƒbƒNF’¼ÚƒI[ƒi[‚ğ“n‚¹‚é‚æ‚¤‚É
+        Set GetBasicInfoFrame = owner   ' ãƒ•ã‚©ãƒ¼ãƒ«ãƒãƒƒã‚¯ï¼šç›´æ¥ã‚ªãƒ¼ãƒŠãƒ¼ã‚’æ¸¡ã›ã‚‹ã‚ˆã†ã«
     End If
 End Function
 
 Public Function GetTextByLabelInFrame(ByVal frm As Object, ByVal labelCaption As String) As String
-    ' null / ”ñFrame ‚Å‚àˆÀ‘S‚É”²‚¯‚é
+    ' null / éFrame ã§ã‚‚å®‰å…¨ã«æŠœã‘ã‚‹
     If frm Is Nothing Then Exit Function
     On Error Resume Next
     Dim HasControls As Boolean
@@ -621,7 +619,7 @@ Public Function GetTextByLabelInFrame(ByVal frm As Object, ByVal labelCaption As
     On Error GoTo 0
     If Not HasControls Then Exit Function
 
-    ' --- ˆÈ‰º‚Í¡‚ÌƒƒWƒbƒN‚»‚Ì‚Ü‚Ü ---
+    ' --- ä»¥ä¸‹ã¯ä»Šã®ãƒ­ã‚¸ãƒƒã‚¯ãã®ã¾ã¾ ---
     Dim lb As Object, ctl As Object
     For Each ctl In frm.Controls
         If TypeName(ctl) = "Label" Then
@@ -650,7 +648,7 @@ Public Function GetTextByLabelInFrame(ByVal frm As Object, ByVal labelCaption As
 End Function
 
 
-' Frame ‚ğ Caption •”•ªˆê’v‚Å[‚³—Dæ’TõiUserForm / Frame / MultiPage ‘Î‰j
+' Frame ã‚’ Caption éƒ¨åˆ†ä¸€è‡´ã§æ·±ã•å„ªå…ˆæ¢ç´¢ï¼ˆUserForm / Frame / MultiPage å¯¾å¿œï¼‰
 Public Function FindFrameByCaptionDeep_(ByVal owner As Object, ByVal captionLike As String) As MSForms.Frame
     Set FindFrameByCaptionDeep_ = FindFrameByCaptionDeep_Walk(owner, captionLike)
 End Function
@@ -695,7 +693,7 @@ Private Function FindFrameByCaptionDeep_Walk(ByVal container As Object, ByVal ca
         End Select
     Next ctl
 End Function
-'================ ‚±‚±‚Ü‚Å“\‚é ==================
+'================ ã“ã“ã¾ã§è²¼ã‚‹ ==================
 
 
 
@@ -705,51 +703,51 @@ End Function
 
 
 
-' ==== BasicInfo ‚Ì—ñ–¼‚ğ Basic.* ‚É“ˆê‚µA•s‘«‚Íì‚éiˆÀ‘Sƒ}[ƒW•t‚«j ====
+' ==== BasicInfo ã®åˆ—åã‚’ Basic.* ã«çµ±ä¸€ã—ã€ä¸è¶³ã¯ä½œã‚‹ï¼ˆå®‰å…¨ãƒãƒ¼ã‚¸ä»˜ãï¼‰ ====
 Public Sub EnsureHeaderCol_BasicInfo(ByVal ws As Worksheet)
     Dim d As Object: Set d = CreateObject("Scripting.Dictionary")
     d.CompareMode = 1 ' TextCompare
 
-    ' --- ’P€–Úiå‚ÉƒeƒLƒXƒg/ƒRƒ“ƒ{j ---
+    ' --- å˜é …ç›®ï¼ˆä¸»ã«ãƒ†ã‚­ã‚¹ãƒˆ/ã‚³ãƒ³ãƒœï¼‰ ---
     d("BasicInfo_ID") = "Basic.ID":                  d("ID") = "Basic.ID": d("Pid") = "Basic.ID"
-    d("BasicInfo_–¼") = "Basic.Name":              d("–¼") = "Basic.Name": d("Name") = "Basic.Name"
-    d("BasicInfo_•]‰¿“ú") = "Basic.EvalDate":        d("•]‰¿“ú") = "Basic.EvalDate": d("EvalDate") = "Basic.EvalDate"
-    d("BasicInfo_•]‰¿Ò") = "Basic.Evaluator":       d("•]‰¿Ò") = "Basic.Evaluator"
-    d("BasicInfo_”N—î") = "Basic.Age":               d("”N—î") = "Basic.Age": d("Age") = "Basic.Age"
-    d("BasicInfo_«•Ê") = "Basic.Sex":               d("«•Ê") = "Basic.Sex": d("Sex") = "Basic.Sex"
-    d("BasicInfo_åf’f") = "Basic.PrimaryDx":       d("åf’f") = "Basic.PrimaryDx": d("å•a–¼") = "Basic.PrimaryDx"
-    d("BasicInfo_”­Ç“ú") = "Basic.OnsetDate":       d("”­Ç“ú") = "Basic.OnsetDate"
-    d("BasicInfo_—v‰îŒì“x") = "Basic.CareLevel":     d("—v‰îŒì“x") = "Basic.CareLevel"
-    d("BasicInfo_”F’mÇ©—§“x") = "Basic.DementiaADL"
-    d("BasicInfo_”F’mÇ‚—îÒ‚Ì“úí¶Šˆ©—§“x") = "Basic.DementiaADL"
-    d("”F’mÇ‚—îÒ‚Ì“úí¶Šˆ©—§“x") = "Basic.DementiaADL"
-    d("BasicInfo_¶Šˆó‹µ") = "Basic.LifeStatus":    d("¶Šˆó‹µ") = "Basic.LifeStatus"
-    d("BasicInfo_Š³ÒNeeds") = "Basic.Needs.Patient": d("Š³ÒNeeds") = "Basic.Needs.Patient"
-    d("BasicInfo_‰Æ‘°Needs") = "Basic.Needs.Family":  d("‰Æ‘°Needs") = "Basic.Needs.Family"
+    d("BasicInfo_æ°å") = "Basic.Name":              d("æ°å") = "Basic.Name": d("Name") = "Basic.Name"
+    d("BasicInfo_è©•ä¾¡æ—¥") = "Basic.EvalDate":        d("è©•ä¾¡æ—¥") = "Basic.EvalDate": d("EvalDate") = "Basic.EvalDate"
+    d("BasicInfo_è©•ä¾¡è€…") = "Basic.Evaluator":       d("è©•ä¾¡è€…") = "Basic.Evaluator"
+    d("BasicInfo_å¹´é½¢") = "Basic.Age":               d("å¹´é½¢") = "Basic.Age": d("Age") = "Basic.Age"
+    d("BasicInfo_æ€§åˆ¥") = "Basic.Sex":               d("æ€§åˆ¥") = "Basic.Sex": d("Sex") = "Basic.Sex"
+    d("BasicInfo_ä¸»è¨ºæ–­") = "Basic.PrimaryDx":       d("ä¸»è¨ºæ–­") = "Basic.PrimaryDx": d("ä¸»ç—…å") = "Basic.PrimaryDx"
+    d("BasicInfo_ç™ºç—‡æ—¥") = "Basic.OnsetDate":       d("ç™ºç—‡æ—¥") = "Basic.OnsetDate"
+    d("BasicInfo_è¦ä»‹è­·åº¦") = "Basic.CareLevel":     d("è¦ä»‹è­·åº¦") = "Basic.CareLevel"
+    d("BasicInfo_èªçŸ¥ç—‡è‡ªç«‹åº¦") = "Basic.DementiaADL"
+    d("BasicInfo_èªçŸ¥ç—‡é«˜é½¢è€…ã®æ—¥å¸¸ç”Ÿæ´»è‡ªç«‹åº¦") = "Basic.DementiaADL"
+    d("èªçŸ¥ç—‡é«˜é½¢è€…ã®æ—¥å¸¸ç”Ÿæ´»è‡ªç«‹åº¦") = "Basic.DementiaADL"
+    d("BasicInfo_ç”Ÿæ´»çŠ¶æ³") = "Basic.LifeStatus":    d("ç”Ÿæ´»çŠ¶æ³") = "Basic.LifeStatus"
+    d("BasicInfo_æ‚£è€…Needs") = "Basic.Needs.Patient": d("æ‚£è€…Needs") = "Basic.Needs.Patient"
+    d("BasicInfo_å®¶æ—Needs") = "Basic.Needs.Family":  d("å®¶æ—Needs") = "Basic.Needs.Family"
 
-    ' --- •â•‹ïiƒ`ƒFƒbƒNj¨ Basic.Aids.* ‚Ö ---
-    AddAlias d, "BasicInfo_•â•‹ï_ñ", "Basic.Aids.ñ"
-    AddAlias d, "BasicInfo_•â•‹ï_•àsŠí", "Basic.Aids.•àsŠí"
-    AddAlias d, "BasicInfo_•â•‹ï_’Z‰ºˆ‘•‹ï", "Basic.Aids.’Z‰ºˆ‘•‹ï"
-    AddAlias d, "BasicInfo_•â•‹ï_è‚·‚è", "Basic.Aids.è‚·‚è"
-    AddAlias d, "BasicInfo_•â•‹ï_ƒVƒ‹ƒo[ƒJ[", "Basic.Aids.ƒVƒ‹ƒo[ƒJ["
-    AddAlias d, "BasicInfo_•â•‹ï_Ô‚¢‚·", "Basic.Aids.Ô‚¢‚·": AddAlias d, "BasicInfo_•â•‹ï_ÔˆÖq", "Basic.Aids.Ô‚¢‚·"
-    AddAlias d, "BasicInfo_•â•‹ï_‰î•ƒxƒ‹ƒg", "Basic.Aids.‰î•ƒxƒ‹ƒg"
-    AddAlias d, "BasicInfo_•â•‹ï_ƒXƒ[ƒv", "Basic.Aids.ƒXƒ[ƒv"
+    ' --- è£œåŠ©å…·ï¼ˆãƒã‚§ãƒƒã‚¯ï¼‰â†’ Basic.Aids.* ã¸ ---
+    AddAlias d, "BasicInfo_è£œåŠ©å…·_æ–", "Basic.Aids.æ–"
+    AddAlias d, "BasicInfo_è£œåŠ©å…·_æ­©è¡Œå™¨", "Basic.Aids.æ­©è¡Œå™¨"
+    AddAlias d, "BasicInfo_è£œåŠ©å…·_çŸ­ä¸‹è‚¢è£…å…·", "Basic.Aids.çŸ­ä¸‹è‚¢è£…å…·"
+    AddAlias d, "BasicInfo_è£œåŠ©å…·_æ‰‹ã™ã‚Š", "Basic.Aids.æ‰‹ã™ã‚Š"
+    AddAlias d, "BasicInfo_è£œåŠ©å…·_ã‚·ãƒ«ãƒãƒ¼ã‚«ãƒ¼", "Basic.Aids.ã‚·ãƒ«ãƒãƒ¼ã‚«ãƒ¼"
+    AddAlias d, "BasicInfo_è£œåŠ©å…·_è»Šã„ã™", "Basic.Aids.è»Šã„ã™": AddAlias d, "BasicInfo_è£œåŠ©å…·_è»Šæ¤…å­", "Basic.Aids.è»Šã„ã™"
+    AddAlias d, "BasicInfo_è£œåŠ©å…·_ä»‹åŠ©ãƒ™ãƒ«ãƒˆ", "Basic.Aids.ä»‹åŠ©ãƒ™ãƒ«ãƒˆ"
+    AddAlias d, "BasicInfo_è£œåŠ©å…·_ã‚¹ãƒ­ãƒ¼ãƒ—", "Basic.Aids.ã‚¹ãƒ­ãƒ¼ãƒ—"
 
-    ' --- ƒŠƒXƒNiƒ`ƒFƒbƒNj¨ Basic.Risk.* ‚Ö ---
-    AddAlias d, "BasicInfo_ƒŠƒXƒN_“]“|", "Basic.Risk.“]“|"
-    AddAlias d, "BasicInfo_ƒŠƒXƒN_’‚‘§", "Basic.Risk.’‚‘§"
-    AddAlias d, "BasicInfo_ƒŠƒXƒN_’á‰h—{", "Basic.Risk.’á‰h—{"
-    AddAlias d, "BasicInfo_ƒŠƒXƒN_‚¹‚ñ–Ï", "Basic.Risk.‚¹‚ñ–Ï"
-    AddAlias d, "BasicInfo_ƒŠƒXƒN_Œëš‹", "Basic.Risk.Œëš‹"
-    AddAlias d, "BasicInfo_ƒŠƒXƒN_åñáŒ", "Basic.Risk.åñáŒ"
-    AddAlias d, "BasicInfo_ƒŠƒXƒN_ADL’á‰º", "Basic.Risk.ADL’á‰º"
+    ' --- ãƒªã‚¹ã‚¯ï¼ˆãƒã‚§ãƒƒã‚¯ï¼‰â†’ Basic.Risk.* ã¸ ---
+    AddAlias d, "BasicInfo_ãƒªã‚¹ã‚¯_è»¢å€’", "Basic.Risk.è»¢å€’"
+    AddAlias d, "BasicInfo_ãƒªã‚¹ã‚¯_çª’æ¯", "Basic.Risk.çª’æ¯"
+    AddAlias d, "BasicInfo_ãƒªã‚¹ã‚¯_ä½æ „é¤Š", "Basic.Risk.ä½æ „é¤Š"
+    AddAlias d, "BasicInfo_ãƒªã‚¹ã‚¯_ã›ã‚“å¦„", "Basic.Risk.ã›ã‚“å¦„"
+    AddAlias d, "BasicInfo_ãƒªã‚¹ã‚¯_èª¤åš¥", "Basic.Risk.èª¤åš¥"
+    AddAlias d, "BasicInfo_ãƒªã‚¹ã‚¯_è¤¥ç˜¡", "Basic.Risk.è¤¥ç˜¡"
+    AddAlias d, "BasicInfo_ãƒªã‚¹ã‚¯_ADLä½ä¸‹", "Basic.Risk.ADLä½ä¸‹"
 
-    ' 1) Šù‘¶ƒwƒbƒ_‚ğƒ}[ƒW‰ü–¼
+    ' 1) æ—¢å­˜ãƒ˜ãƒƒãƒ€ã‚’ãƒãƒ¼ã‚¸æ”¹å
     ApplyAliasesMerge_Basic ws, d
 
-    ' 2) Å’áŒÀ•K—v‚È—ñ‚ª‚È‚¯‚ê‚Î’Ç‰ÁiSave/Load‚Ì‘ÎÛ‚ğ˜R‚ê‚È‚­j
+    ' 2) æœ€ä½é™å¿…è¦ãªåˆ—ãŒãªã‘ã‚Œã°è¿½åŠ ï¼ˆSave/Loadã®å¯¾è±¡ã‚’æ¼ã‚Œãªãï¼‰
     Dim need As Variant, mustHave As Variant
     mustHave = Array( _
         "Basic.ID", "Basic.Name", "Basic.EvalDate", "Basic.Evaluator", _
@@ -762,12 +760,12 @@ Public Sub EnsureHeaderCol_BasicInfo(ByVal ws As Worksheet)
     Next need
 End Sub
 
-' === ƒwƒ‹ƒp[ ===
+' === ãƒ˜ãƒ«ãƒ‘ãƒ¼ ===
 Private Sub AddAlias(ByVal d As Object, ByVal src As String, ByVal dst As String)
     d(src) = dst
 End Sub
 
-' ƒGƒCƒŠƒAƒX‰ü–¼iÕ“Ë‚Íƒ}[ƒW‚µ‚Ä‹Œ—ñ‚ğíœj
+' ã‚¨ã‚¤ãƒªã‚¢ã‚¹æ”¹åï¼ˆè¡çªæ™‚ã¯ãƒãƒ¼ã‚¸ã—ã¦æ—§åˆ—ã‚’å‰Šé™¤ï¼‰
 Private Sub ApplyAliasesMerge_Basic(ByVal ws As Worksheet, ByVal d As Object)
     Dim lastCol As Long: lastCol = ws.Cells(1, ws.Columns.Count).End(xlToLeft).Column
     Dim j As Long
@@ -778,7 +776,7 @@ Private Sub ApplyAliasesMerge_Basic(ByVal ws As Worksheet, ByVal d As Object)
             Dim dst As String: dst = CStr(d(h))
             Dim dstCol As Long: dstCol = modSchema.FindColByHeaderExact(ws, dst)
             If dstCol > 0 And dstCol <> j Then
-                ' ƒ}[ƒWi‹ó—“‚¾‚¯–„‚ß‚éj
+                ' ãƒãƒ¼ã‚¸ï¼ˆç©ºæ¬„ã ã‘åŸ‹ã‚ã‚‹ï¼‰
                 Dim lastRow As Long: lastRow = ws.Cells(ws.rows.Count, j).End(xlUp).row
                 Dim r As Long
                 For r = 2 To lastRow
@@ -811,16 +809,16 @@ End Sub
 
 
 
-' EvalData‚ÌIDs‚ğŒ©‚Â‚¯‚éi–³‚¯‚ê‚Îì‚éj
-' Šù‘¶ƒXƒL[ƒ}‚Ì‚Ç‚¿‚ç‚É‚à‘Î‰FBasic.ID / BasicInfo_ID
+' EvalDataã®IDè¡Œã‚’è¦‹ã¤ã‘ã‚‹ï¼ˆç„¡ã‘ã‚Œã°ä½œã‚‹ï¼‰
+' æ—¢å­˜ã‚¹ã‚­ãƒ¼ãƒã®ã©ã¡ã‚‰ã«ã‚‚å¯¾å¿œï¼šBasic.ID / BasicInfo_ID
 Public Function GetOrCreateRowByID_Basic(ByVal ws As Worksheet, ByVal idVal As String) As Long
-    If Len(idVal) = 0 Then Err.Raise 5, , "ID‚ª‹ó‚Å‚·B"
+    If Len(idVal) = 0 Then Err.Raise 5, , "IDãŒç©ºã§ã™ã€‚"
 
     Dim idCol As Long
     idCol = FindColByHeaderExact(ws, "Basic.ID")
     If idCol = 0 Then idCol = FindColByHeaderExact(ws, "BasicInfo_ID")
     If idCol = 0 Then
-        ' –³‚¯‚ê‚Î Basic.ID ‚ğì‚éiŠù‘¶‚É‡‚í‚¹‚ÄOKEŒã‚ÅƒXƒL[ƒ}“ˆê‰Âj
+        ' ç„¡ã‘ã‚Œã° Basic.ID ã‚’ä½œã‚‹ï¼ˆæ—¢å­˜ã«åˆã‚ã›ã¦OKãƒ»å¾Œã§ã‚¹ã‚­ãƒ¼ãƒçµ±ä¸€å¯ï¼‰
         idCol = ws.Cells(1, ws.Columns.Count).End(xlToLeft).Column + 1
         ws.Cells(1, idCol).value = "Basic.ID"
     End If
@@ -846,9 +844,9 @@ End Function
 
 
 
-'--- ƒRƒ“ƒ{ƒ{ƒbƒNƒX‚ÉˆÀ‘S‚É’l‚ğ”½‰fiˆê——‚É–³‚¢’l‚È‚ç–¢‘I‘ğ‚É‚·‚éj ---
+'--- ã‚³ãƒ³ãƒœãƒœãƒƒã‚¯ã‚¹ã«å®‰å…¨ã«å€¤ã‚’åæ˜ ï¼ˆä¸€è¦§ã«ç„¡ã„å€¤ãªã‚‰æœªé¸æŠã«ã™ã‚‹ï¼‰ ---
 Private Sub SetComboSafely(owner As Object, ctlName As String, ByVal v As Variant)
-    Dim cb As Object  ' MSForms.ComboBox ‚ğ late binding ‚Åˆµ‚¤
+    Dim cb As Object  ' MSForms.ComboBox ã‚’ late binding ã§æ‰±ã†
     Dim i As Long, hit As Long
     Dim s As String
 
@@ -867,10 +865,10 @@ Private Sub SetComboSafely(owner As Object, ctlName As String, ByVal v As Varian
     Next
 
     If hit >= 0 Then
-        cb.ListIndex = hit               ' ˆê’v‚ªŒ©‚Â‚©‚Á‚½‚ç‘I‘ğ
+        cb.ListIndex = hit               ' ä¸€è‡´ãŒè¦‹ã¤ã‹ã£ãŸã‚‰é¸æŠ
     Else
-        cb.ListIndex = -1                ' Œ©‚Â‚©‚ç‚È‚¯‚ê‚Î–¢‘I‘ğ‚ÉiDropDownList‚Å‚àˆÀ‘Sj
-        ' ¦DropDownList‚Ìê‡Acb.Text ‚É‚Í“ü‚ê‚Ü‚¹‚ñ
+        cb.ListIndex = -1                ' è¦‹ã¤ã‹ã‚‰ãªã‘ã‚Œã°æœªé¸æŠã«ï¼ˆDropDownListã§ã‚‚å®‰å…¨ï¼‰
+        ' â€»DropDownListã®å ´åˆã€cb.Text ã«ã¯å…¥ã‚Œã¾ã›ã‚“
     End If
 End Sub
 
@@ -881,13 +879,13 @@ Sub Dump_Basic_ByID()
     Dim ws As Worksheet: Set ws = modSchema.GetEvalDataSheet()
     Dim idVal As String: idVal = GetID_FromBasicInfo(frmEval)
     Dim idCol As Long: idCol = modSchema.FindColByHeaderExact(ws, "Basic.ID")
-    If idCol = 0 Then Debug.Print "Basic.ID —ñ‚È‚µ": Exit Sub
+    If idCol = 0 Then Debug.Print "Basic.ID åˆ—ãªã—": Exit Sub
     Dim lastRow As Long: lastRow = ws.Cells(ws.rows.Count, idCol).End(xlUp).row
     Dim r As Long, hit As Long
     For r = 2 To lastRow
         If CStr(ws.Cells(r, idCol).value) = idVal Then hit = r: Exit For
     Next r
-    If hit = 0 Then Debug.Print "IDs‚È‚µ": Exit Sub
+    If hit = 0 Then Debug.Print "IDè¡Œãªã—": Exit Sub
 
     Dim lastCol As Long: lastCol = ws.Cells(1, ws.Columns.Count).End(xlToLeft).Column
     Dim c As Long, h As String, v As String
@@ -910,14 +908,14 @@ End Sub
 Private Function FindControlDeep(ByVal parent As Object, ByVal targetName As String) As Object
     Dim c As Object, hit As Object
 
-    ' 1) ©•ª©g‚ªˆê’v‚È‚ç‘¦•Ô‚·
+    ' 1) è‡ªåˆ†è‡ªèº«ãŒä¸€è‡´ãªã‚‰å³è¿”ã™
     On Error Resume Next
     If Not parent Is Nothing Then
         If parent.name = targetName Then Set FindControlDeep = parent: Exit Function
     End If
     On Error GoTo 0
 
-    ' 2) MultiPage ‚Í Pages ‚ğ‘–¸
+    ' 2) MultiPage ã¯ Pages ã‚’èµ°æŸ»
     If TypeName(parent) = "MultiPage" Then
         Dim pg As Object
         For Each pg In parent.Pages
@@ -927,13 +925,13 @@ Private Function FindControlDeep(ByVal parent As Object, ByVal targetName As Str
         Exit Function
     End If
 
-    ' 3) ’¼‰º‚É“¯–¼‚ª‚ ‚ê‚Îæ“¾i‘¶İ‚µ‚È‚¢Œ^‚Å‚à—áŠO‚É‚µ‚È‚¢j
+    ' 3) ç›´ä¸‹ã«åŒåãŒã‚ã‚Œã°å–å¾—ï¼ˆå­˜åœ¨ã—ãªã„å‹ã§ã‚‚ä¾‹å¤–ã«ã—ãªã„ï¼‰
     On Error Resume Next
     Set hit = parent.Controls(targetName)
     On Error GoTo 0
     If Not hit Is Nothing Then Set FindControlDeep = hit: Exit Function
 
-    ' 4) qƒRƒ“ƒgƒ[ƒ‹‚ğÄ‹A‘–¸iControls ‚ğ‚½‚È‚¢Œ^‚ÍƒXƒLƒbƒvj
+    ' 4) å­ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«ã‚’å†å¸°èµ°æŸ»ï¼ˆControls ã‚’æŒãŸãªã„å‹ã¯ã‚¹ã‚­ãƒƒãƒ—ï¼‰
     On Error Resume Next
     For Each c In parent.Controls
         Err.Clear
@@ -944,12 +942,12 @@ Private Function FindControlDeep(ByVal parent As Object, ByVal targetName As Str
 End Function
 
 
-' ‘ã•\ƒLƒƒƒvƒVƒ‡ƒ“‚©‚çeƒtƒŒ[ƒ€‚ğ„’è
+' ä»£è¡¨ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³ã‹ã‚‰è¦ªãƒ•ãƒ¬ãƒ¼ãƒ ã‚’æ¨å®š
 Private Function FindGroupByAnyCaption(frm As Object, captions As Variant) As Object
     Dim CONT As Object, c As Object, cap As Variant
     For Each CONT In frm.Controls
         On Error Resume Next
-        ' ƒRƒ“ƒeƒiiFrame/Page‚È‚Çj‚¾‚¯’²‚×‚é
+        ' ã‚³ãƒ³ãƒ†ãƒŠï¼ˆFrame/Pageãªã©ï¼‰ã ã‘èª¿ã¹ã‚‹
         If Not CONT.Controls Is Nothing Then
             For Each c In CONT.Controls
                 If TypeName(c) = "CheckBox" Then
@@ -965,23 +963,23 @@ Private Function FindGroupByAnyCaption(frm As Object, captions As Variant) As Ob
     Next
 End Function
 
-' –¼‘O¨–³‚¯‚ê‚Î‘ã•\ƒLƒƒƒvƒVƒ‡ƒ“‚Å•â•‹ï/ƒŠƒXƒN‚ÌƒtƒŒ[ƒ€‚ğæ“¾
+' åå‰â†’ç„¡ã‘ã‚Œã°ä»£è¡¨ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³ã§è£œåŠ©å…·/ãƒªã‚¹ã‚¯ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‚’å–å¾—
 Private Function ResolveGroup(frm As Object, targetName As String, isAids As Boolean) As Object
-    ' 1) –¼‘O‚Å’T‚·i©‘O‚ÌFindControlDeep‚ğg‚¤j
+    ' 1) åå‰ã§æ¢ã™ï¼ˆè‡ªå‰ã®FindControlDeepã‚’ä½¿ã†ï¼‰
     Set ResolveGroup = frm.Controls(targetName)
     If Not ResolveGroup Is Nothing Then Exit Function
 
-    ' 2) ƒLƒƒƒvƒVƒ‡ƒ“‚©‚ç„’è
+    ' 2) ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³ã‹ã‚‰æ¨å®š
     Dim seeds As Variant
     If isAids Then
-        seeds = Array("ñ", "•àsŠí", "ƒVƒ‹ƒo[ƒJ[", "Ô‚¢‚·", "‰î•ƒxƒ‹ƒg", "ƒXƒ[ƒv", "Œo‰ºˆ‘•‹ï", "è‚·‚è")
+        seeds = Array("æ–", "æ­©è¡Œå™¨", "ã‚·ãƒ«ãƒãƒ¼ã‚«ãƒ¼", "è»Šã„ã™", "ä»‹åŠ©ãƒ™ãƒ«ãƒˆ", "ã‚¹ãƒ­ãƒ¼ãƒ—", "çµŒä¸‹è‚¢è£…å…·", "æ‰‹ã™ã‚Š")
     Else
-        seeds = Array("“]“|", "Œëš‹", "åñáŒ", "¸‹Ö", "’á‰h—{", "‚¹‚ñ–Ï", "œpœj", "ADL’á‰º")
+        seeds = Array("è»¢å€’", "èª¤åš¥", "è¤¥ç˜¡", "å¤±ç¦", "ä½æ „é¤Š", "ã›ã‚“å¦„", "å¾˜å¾Š", "ADLä½ä¸‹")
     End If
     Set ResolveGroup = FindGroupByAnyCaption(frm, seeds)
 End Function
 
-' CSV‰»iCaption‚ğƒL[jFtargetName‚ª–³‚­‚Ä‚à‘ã•\ƒLƒƒƒvƒVƒ‡ƒ“‚ÅŒŸo
+' CSVåŒ–ï¼ˆCaptionã‚’ã‚­ãƒ¼ï¼‰ï¼štargetNameãŒç„¡ãã¦ã‚‚ä»£è¡¨ã‚­ãƒ£ãƒ—ã‚·ãƒ§ãƒ³ã§æ¤œå‡º
 Public Function SerializeChecks(frm As Object, targetName As String, Optional isAids As Boolean = True) As String
     Dim grp As Object: Set grp = ResolveGroup(frm, targetName, isAids)
     If grp Is Nothing Then Exit Function
@@ -998,7 +996,7 @@ Public Function SerializeChecks(frm As Object, targetName As String, Optional is
     SerializeChecks = s
 End Function
 
-' CSV ¨ ƒ`ƒFƒbƒN•œŒ³
+' CSV â†’ ãƒã‚§ãƒƒã‚¯å¾©å…ƒ
 Public Sub DeserializeChecks(frm As Object, targetName As String, ByVal csv As String, Optional isAids As Boolean = True)
     Dim grp As Object: Set grp = ResolveGroup(frm, targetName, isAids)
     If grp Is Nothing Then Exit Sub
@@ -1019,7 +1017,7 @@ Public Sub DeserializeChecks(frm As Object, targetName As String, ByVal csv As S
     Next
 End Sub
 
-' ID‚ÌÅ‘å’l+1
+' IDã®æœ€å¤§å€¤+1
 Public Function NextID(ws As Worksheet, ByVal cID As Long) As Long
     Dim last As Long: last = ws.Cells(ws.rows.Count, cID).End(xlUp).row
     If last < 2 Then NextID = 1: Exit Function
@@ -1040,13 +1038,13 @@ End Function
 
 
 
-'=== Compat: SENSE_IO ‚ğ IO_Sensory ‚Éƒ~ƒ‰[is r ‚Ì‚İj ===
+'=== Compat: SENSE_IO ã‚’ IO_Sensory ã«ãƒŸãƒ©ãƒ¼ï¼ˆè¡Œ r ã®ã¿ï¼‰ ===
 Private Sub Mirror_SensoryIO(ws As Worksheet, ByVal r As Long)
     Dim cSrc As Variant, cDst As Long
     cSrc = Application.Match("SENSE_IO", ws.rows(1), 0)
     If IsError(cSrc) Then Exit Sub
 
-    ' ˆ¶æƒwƒbƒ_ IO_Sensory ‚ğŠm•Û
+    ' å®›å…ˆãƒ˜ãƒƒãƒ€ IO_Sensory ã‚’ç¢ºä¿
     Dim m As Variant, lastCol As Long
     m = Application.Match("IO_Sensory", ws.rows(1), 0)
     If IsError(m) Then
@@ -1113,9 +1111,9 @@ Public Sub Debug_Sensory_ADL_Raw(ByVal ws As Worksheet, ByVal r As Long)
         Debug.Print "IO_Sensory: <no header>"
     End If
 
-    ' ‹ß–TŠm”Fi\‘¢Œ©‚é—pj
-    Debug.Print "SENSE‹ß–T(146-155)=", Join(Application.Transpose(Application.Transpose(ws.Range(ws.Cells(r, 146), ws.Cells(r, 155)).value)), " | ")
-    Debug.Print "ADL‹ß–T  (156-165)=", Join(Application.Transpose(Application.Transpose(ws.Range(ws.Cells(r, 156), ws.Cells(r, 165)).value)), " | ")
+    ' è¿‘å‚ç¢ºèªï¼ˆæ§‹é€ è¦‹ã‚‹ç”¨ï¼‰
+    Debug.Print "SENSEè¿‘å‚(146-155)=", Join(Application.Transpose(Application.Transpose(ws.Range(ws.Cells(r, 146), ws.Cells(r, 155)).value)), " | ")
+    Debug.Print "ADLè¿‘å‚  (156-165)=", Join(Application.Transpose(Application.Transpose(ws.Range(ws.Cells(r, 156), ws.Cells(r, 165)).value)), " | ")
 
     Debug.Print "=== [/RAW SENSE/ADL] ==="
 End Sub
@@ -1177,7 +1175,7 @@ Public Sub Debug_ListROMHeaders()
 
     Set ws = ThisWorkbook.Worksheets("EvalData")
 
-    ' ROMŒn‚ª•À‚ñ‚Å‚¢‚é‘z’èƒŒƒ“ƒW‚¾‚¯‚ğŒ©‚éi•K—v‚È‚çŒã‚Å”÷’²®j
+    ' ROMç³»ãŒä¸¦ã‚“ã§ã„ã‚‹æƒ³å®šãƒ¬ãƒ³ã‚¸ã ã‘ã‚’è¦‹ã‚‹ï¼ˆå¿…è¦ãªã‚‰å¾Œã§å¾®èª¿æ•´ï¼‰
     firstCol = 150
     lastCol = 260
 
@@ -1210,7 +1208,7 @@ Public Sub Debug_ROMRow_Values(ByVal r As Long)
             If Len(v) > 0 Then
                 Debug.Print c, h, v
                 hit = hit + 1
-                If hit >= 40 Then Exit For   ' ƒƒO–\”­–h~
+                If hit >= 40 Then Exit For   ' ãƒ­ã‚°æš´ç™ºé˜²æ­¢
             End If
         End If
     Next c
@@ -1282,7 +1280,7 @@ Public Sub Cleanup_ExtraROMColumns()
     Set ws = ThisWorkbook.Worksheets("EvalData")
     lastCol = ws.Cells(1, ws.Columns.Count).End(xlToLeft).Column
 
-    ' –{—ˆg‚¤ROMƒuƒƒbƒN‚æ‚è‰E‘¤‚¾‚¯‚ğƒSƒ~Œó•â‚Æ‚·‚éi‚Æ‚è‚ ‚¦‚¸300—ñˆÈ~j
+    ' æœ¬æ¥ä½¿ã†ROMãƒ–ãƒ­ãƒƒã‚¯ã‚ˆã‚Šå³å´ã ã‘ã‚’ã‚´ãƒŸå€™è£œã¨ã™ã‚‹ï¼ˆã¨ã‚Šã‚ãˆãš300åˆ—ä»¥é™ï¼‰
     For c = lastCol To 261 Step -1
         h = CStr(ws.Cells(1, c).value)
         If LCase$(left$(h, 4)) = "rom_" Then
@@ -1307,7 +1305,7 @@ Public Function Build_TestEval_IO(owner As Object) As String
     With owner
         v10 = Trim$(.txtTenMWalk.value)
         vTUG = Trim$(.txtTUG.value)
-        v5x = Trim$(.txtFiveSts.value)   ' ¦ƒRƒ“ƒgƒ[ƒ‹–¼‚ªˆá‚¤ê‡‚Í‚±‚±‚¾‚¯’²®
+        v5x = Trim$(.txtFiveSts.value)   ' â€»ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ«åãŒé•ã†å ´åˆã¯ã“ã“ã ã‘èª¿æ•´
         vSemi = Trim$(.txtSemi.value)
         vGripR = Trim$(.txtGripR.value)
         vGripL = Trim$(.txtGripL.value)
@@ -1334,13 +1332,13 @@ Public Sub Save_TestEvalToSheet(ByVal ws As Worksheet, ByVal r As Long, ByVal ow
     If ws Is Nothing Then Exit Sub
     If r < 2 Then r = 2
 
-    ' IO_TestEval —p‚Ì—ñ‚ğŠm•Û
+    ' IO_TestEval ç”¨ã®åˆ—ã‚’ç¢ºä¿
     c = EnsureHeader(ws, "IO_TestEval")
 
-    ' ƒtƒH[ƒ€ã‚Ì’l‚©‚ç IO •¶š—ñ‚ğ¶¬i¡‚Í‹ó‚Ì‚Ü‚Ü‚Å‚àOKj
+    ' ãƒ•ã‚©ãƒ¼ãƒ ä¸Šã®å€¤ã‹ã‚‰ IO æ–‡å­—åˆ—ã‚’ç”Ÿæˆï¼ˆä»Šã¯ç©ºã®ã¾ã¾ã§ã‚‚OKï¼‰
     s = Build_TestEval_IO(owner)
 
-        ' w’ès‚Éã‘‚«•Û‘¶
+        ' æŒ‡å®šè¡Œã«ä¸Šæ›¸ãä¿å­˜
     ws.Cells(r, c).Value2 = CStr(s)
 #If APP_DEBUG Then
     Debug.Print "[TestEval.Save@Row] Row=" & r & " Col=" & c & " | Len=" & Len(s)
@@ -1366,11 +1364,12 @@ Public Sub Load_TestEvalFromSheet(ws As Worksheet, ByVal r As Long, ByVal owner 
     owner.txtGripL.value = IO_GetVal(s, "Test_Grip_L_kg")
     owner.txtSemi.value = IO_GetVal(s, "Test_SemiTandem_sec")
 
-    ' TODO: ‚±‚±‚©‚ç‰º‚ÍŒã‚ÅÀ‘•i¡‚ÍG‚ç‚È‚¢j
-    ' IO_TestEval ‚ğ•ª‰ğ‚µ‚Ä
-    ' ownerifrmEvalj‚Ì txtTenMWalk / txtTUG / txtFiveSts /
-    ' txtGripR / txtGripL / txtSemi ‚É—¬‚µ‚Ş
+    ' TODO: ã“ã“ã‹ã‚‰ä¸‹ã¯å¾Œã§å®Ÿè£…ï¼ˆä»Šã¯è§¦ã‚‰ãªã„ï¼‰
+    ' IO_TestEval ã‚’åˆ†è§£ã—ã¦
+    ' ownerï¼ˆfrmEvalï¼‰ã® txtTenMWalk / txtTUG / txtFiveSts /
+    ' txtGripR / txtGripL / txtSemi ã«æµã—è¾¼ã‚€
     
     Debug.Print "[TESTEVAL.ctrl]", owner.txtTenMWalk.value, owner.txtTUG.value, owner.txtFiveSts.value, owner.txtGripR.value, owner.txtGripL.value, owner.txtSemi.value
 End Sub
+
 
